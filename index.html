@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Riya 💖</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #fff;
+      margin-top: 100px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    #buttons { margin-top: 40px; }
+
+    button {
+      font-size: 1.2em;
+      margin: 10px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #fff;
+      color: #e91e63;
+      font-weight: bold;
+    }
+    #yesBtn:hover {
+      background-color: #e91e63;
+      color: #fff;
+    }
+
+    #noBtn {
+      background-color: #fff;
+      color: #555;
+    }
+    #noBtn:hover {
+      background-color: #444;
+      color: #fff;
+    }
+
+    #message {
+      color: white;
+      font-size: 1.3em;
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    #pet {
+      display: none;
+      font-size: 5em;
+      margin-top: 20px;
+      animation: dance 1s infinite alternate;
+    }
+
+    @keyframes dance {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-15px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Thank you page styling */
+    #thankyouPage {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #ffb6c1, #ff69b4, #ff1493);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    #thankyouPage h2 {
+      font-size: 2.8em;
+      animation: fadeIn 3s ease-in-out;
+    }
+    #thankyouPage p {
+      font-size: 1.3em;
+      margin-top: 15px;
+      animation: fadeIn 4s ease-in-out;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      color: #fff;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) scale(1); opacity: 1; }
+      100% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">Riya 💖, Will you be mine?</h1>
+  <div id="buttons">
+    <button id="yesBtn">Yes 💞</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+  <div id="message"></div>
+  <div id="pet">🐶🎉</div>
+
+  <!-- Thank You Page -->
+  <div id="thankyouPage">
+    <h2>Thank You Riya 💖</h2>
+    <p>You made my day brighter than fireworks ✨</p>
+    <canvas id="fireworks"></canvas>
+  </div>
+
+  <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/10/23/audio_cab028a506.mp3?filename=romantic-background-ambient-124344.mp3"></audio>
+  <audio id="music2" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_03a43d6d03.mp3?filename=romantic-piano-ambient-11062.mp3"></audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const msg = document.getElementById("message");
+    const question = document.getElementById("question");
+    const pet = document.getElementById("pet");
+    const music = document.getElementById("music");
+    const music2 = document.getElementById("music2");
+    const thankyouPage = document.getElementById("thankyouPage");
+
+    let noClickCount = 0;
+    const shayari = [
+      "💔 'Kabhi kabhi dil ro deta hai, jab apna kehne wala hi paraya lagta hai.'",
+      "😢 'Tu na sahi, teri yaad hi sahi... par dil chain nahi paata.'",
+      "🥺 'Ab aur nahi manaunga... bas ek baar soch le Riya 💞'"
+    ];
+
+    noBtn.addEventListener("click", () => {
+      if (noClickCount < shayari.length) {
+        msg.innerHTML = shayari[noClickCount];
+        msg.style.display = "block";
+        noClickCount++;
+      } else {
+        msg.innerHTML = "";
+        question.innerHTML = "Riya 💖, Will you be mine now?";
+        noBtn.style.display = "none";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      question.innerHTML = "YEAHHH!!! 💖 Riya said YES 😍";
+      msg.innerHTML = "You're the best thing that ever happened to me!";
+      msg.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      pet.style.display = "block";
+      music.play();
+      createFireworks();
+
+      setTimeout(() => {
+        showThankYouPage();
+      }, 5000);
+    });
+
+    function createFireworks() {
+      for (let i = 0; i < 15; i++) {
+        const spark = document.createElement("div");
+        spark.style.position = "absolute";
+        spark.style.width = "6px";
+        spark.style.height = "6px";
+        spark.style.borderRadius = "50%";
+        spark.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        spark.style.top = "50%";
+        spark.style.left = "50%";
+        spark.style.animation = `explode 1s ease-out forwards`;
+        spark.style.transform = `translate(${Math.random() * 400 - 200}px, ${
+          Math.random() * 400 - 200
+        }px)`;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 1000);
+      }
+    }
+
+    function showThankYouPage() {
+      document.body.innerHTML = thankyouPage.outerHTML;
+      music.pause();
+      music2.play();
+      startFireworks();
+      startHeartRain();
+    }
+
+    function startFireworks() {
+      const canvas = document.querySelector("#fireworks");
+      const ctx = canvas.getContext("2d");
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      const particles = [];
+
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createFirework() {
+        const x = random(0, canvas.width);
+        const y = random(canvas.height / 2, canvas.height);
+        const color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        for (let i = 0; i < 50; i++) {
+          particles.push({
+            x,
+            y,
+            color,
+            radius: 2,
+            speed: random(2, 6),
+            angle: random(0, Math.PI * 2),
+            life: 100,
+          });
+        }
+      }
+
+      function update() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += Math.cos(p.angle) * p.speed;
+          p.y += Math.sin(p.angle) * p.speed;
+          p.life -= 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        if (Math.random() < 0.05) createFirework();
+        requestAnimationFrame(update);
+      }
+      update();
+    }
+
+    function startHeartRain() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 200);
+    }
+  </script>
+</body>
+</html>
